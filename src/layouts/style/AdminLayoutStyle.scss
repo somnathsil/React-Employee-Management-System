@@ -1,0 +1,171 @@
+@use "./../../styles/mixins/layout.mixins" as *;
+@use "./../../styles/mixins/typography.mixins" as *;
+
+.sidebar {
+  position: $fixed;
+  left: $no-px;
+  padding: $space-3 $space-2_5 $space-3 $space-3_5;
+  width: 300px;
+  height: $h-screen;
+  background-color: var(--color-white);
+  border-right: $space-0_5 $solid #f2f2f2;
+  @include transition;
+}
+.sidebar-menu {
+  padding-right: $space-1;
+  height: calc(100dvh - 195px);
+  overflow-y: $auto;
+  @include scrollbar;
+  li {
+    &:not(:last-of-type) {
+      margin-bottom: $space-2_5;
+    }
+    &.dropdown-active {
+      background-color: var(--color-primary);
+      border-radius: $rounded-lg;
+      .menu-item p,
+      .submenu-item p {
+        color: var(--color-white);
+      }
+      .menu-item {
+        svg {
+          stroke: var(--color-white);
+        }
+      }
+    }
+  }
+}
+
+.menu-item {
+  @include flex-all(flex, flex-start);
+  gap: $space-3;
+  padding: $space-3;
+  cursor: $pointer;
+  border-radius: $rounded-lg;
+  @include transition;
+  p {
+    @include typography(
+      $size: $text-base,
+      $family: var(--font-primary),
+      $weight: $font-normal,
+      $leading: $leading-none,
+      $spacing: $no-px,
+      $color: var(--color-black-200)
+    );
+    @include transition;
+  }
+  &:hover,
+  &.active {
+    background-color: var(--color-primary);
+    p {
+      color: var(--color-white);
+    }
+    svg {
+      stroke: var(--color-white);
+      @include transition;
+    }
+    .arrow {
+      stroke: var(--color-white);
+    }
+  }
+  svg {
+    stroke: var(--color-black-200);
+  }
+}
+.arrow {
+  margin-left: $auto;
+  @include transition;
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+.submenu {
+  padding-left: $space-10;
+  padding-bottom: $space-4;
+  visibility: $hidden;
+  @include transition;
+}
+
+.submenu-item {
+  display: $flex;
+  padding: 7px $space-2_5;
+  margin-top: $space-1_5;
+  p {
+    @include typography(
+      $size: $text-md,
+      $family: var(--font-primary),
+      $weight: $font-normal,
+      $leading: $leading-none,
+      $spacing: $no-px,
+      $color: var(--color-black-200)
+    );
+    @include transition;
+  }
+  &:hover,
+  &.active {
+    p {
+      color: var(--color-primary);
+      font-weight: $font-medium;
+    }
+  }
+}
+.logout-btn {
+  @include typography(
+    $size: $text-md,
+    $family: var(--font-primary),
+    $weight: $font-normal,
+    $color: var(--color-white)
+  );
+  margin-top: $space-3;
+  background-color: var(--color-primary);
+  border-radius: $rounded;
+  height: $space-9;
+  width: $full;
+  gap: $space-2;
+  cursor: $pointer;
+  @include flex-all(flex, center, center);
+  @include transition;
+  &:hover {
+    background-color: var(--color-primary-dark);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+  visibility: $visible;
+}
+.fade-out {
+  animation: fadeOut 0.6s ease forwards;
+}
+@keyframes fadeIn {
+  from {
+    transform: translateY(-12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+
+.main-header {
+  position: $fixed;
+  top: $no-px;
+  right: $no-px;
+  z-index: 10;
+  width: calc(100% - 300px);
+  height: $space-16;
+  padding-left: $space-5;
+  padding-right: $space-7;
+  background-color: var(--color-white);
+  border-bottom: $space-0_5 $solid #f2f2f2;
+  @include flex-all(flex, center, space-between);
+  @include transition;
+}

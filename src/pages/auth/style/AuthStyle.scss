@@ -1,0 +1,289 @@
+@use "@/styles/mixins/layout.mixins.scss" as layout;
+@use "@/styles/mixins/typography.mixins.scss" as type;
+
+.auth-form-area {
+  h1 {
+    // @include layout.font-size(26);
+    // line-height: type.$leading-none;
+    // color: var(--color-white);
+    // font-family: var(--font-primary);
+    // font-weight: type.$font-medium;
+    // text-align: type.$text-center;
+    // margin-bottom: type.$space-3;
+    @include layout.font-size(26);
+    @include layout.typography(
+      $family: var(--font-primary),
+      $weight: type.$font-medium,
+      $leading: type.$leading-none,
+      $spacing: type.$no-px,
+      $color: var(--color-white),
+      $align: type.$text-center
+    );
+
+    margin-bottom: type.$space-7;
+  }
+  .auth-form-group {
+    padding-bottom: type.$space-5_5;
+    margin-bottom: type.$space-1;
+    position: type.$relative;
+    label {
+      @include layout.typography(
+        $size: 16px,
+        $leading: 1,
+        $weight: 400,
+        $color: #fff,
+        $family: var(--font-primary)
+      );
+      display: type.$block;
+      margin-bottom: type.$space-3;
+    }
+  }
+  .auth-formcontrol-wrapper {
+    position: type.$relative;
+    width: type.$full;
+    .auth-formcontrol {
+      position: type.$relative;
+      background-color: var(--color-white);
+      @include layout.width-height("height", 58);
+      width: type.$full;
+      border-radius: type.$rounded-xl;
+      padding: type.$space-3 type.$space-6 type.$space-3 type.$space-4;
+      border: type.$space-0_5 type.$solid var(--color-primary);
+      @include layout.typography(
+        $size: 14px,
+        $leading: 1,
+        $weight: 400,
+        $color: #000000,
+        $family: var(--font-black)
+      );
+      @include layout.transition;
+      &::-webkit-input-placeholder {
+        @include layout.auth-placeholder;
+      }
+      &::-moz-placeholder {
+        @include layout.auth-placeholder;
+      }
+      &::-ms-input-placeholder {
+        @include layout.auth-placeholder;
+      }
+      &::-ms-input-placeholder {
+        @include layout.auth-placeholder;
+      }
+      &::placeholder {
+        @include layout.auth-placeholder;
+      }
+      &::-webkit-autofill {
+        @include layout.auth-placeholder;
+        @include layout.autofill;
+      }
+      &::-webkit-autofill:focus {
+        @include layout.auth-placeholder;
+        @include layout.autofill;
+      }
+    }
+    .auth-formcontrol:focus {
+      @include layout.property("outline", none !important);
+    }
+    // a {
+    //   svg {
+    //     @apply size-[23px] fill-gray-100;
+    //     @apply absolute right-11 top-1/2 -translate-y-1/2 cursor-pointer;
+    //   }
+    // }
+  }
+  a.back-to-link {
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 13px,
+      $weight: 400,
+      $leading: 1,
+      $spacing: 0,
+      $color: #ffffff,
+      $align: right
+    );
+    display: type.$block;
+    cursor: type.$pointer;
+    text-decoration: type.$underline;
+    @include layout.transition;
+    &:hover {
+      color: var(--color-secondary);
+    }
+  }
+
+  .auth-btn {
+    margin-bottom: type.$space-6_5;
+    width: type.$full;
+    height: type.$space-13_5;
+    border-radius: type.$rounded-xl;
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 16px,
+      $weight: 500,
+      $leading: 1,
+      $color: #ffffff,
+      $align: center
+    );
+    background-color: var(--color-secondary);
+    @include layout.flex-all(flex, center, center);
+    cursor: type.$pointer;
+    @include layout.property("white-space", normal);
+    @include layout.property("-webkit-user-select", none);
+    @include layout.property("user-select", none);
+    @include layout.transition;
+    &:hover {
+      background-color: var(--color-secondary-dark);
+    }
+  }
+
+  .signup-text {
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 13px,
+      $weight: 400,
+      $leading: 1,
+      $spacing: 0,
+      $color: #ffffff,
+      $align: center
+    );
+    display: type.$block;
+    a {
+      cursor: type.$pointer;
+      font-weight: type.$font-medium;
+      text-decoration: type.$underline;
+      @include layout.transition;
+      &:hover {
+        color: var(--color-secondary);
+      }
+    }
+  }
+  .copyright-para {
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 14px,
+      $weight: 400,
+      $leading: 1,
+      $spacing: 0,
+      $color: #ffffff,
+      $align: center
+    );
+    display: type.$block;
+    margin-top: type.$space-14;
+  }
+  .email-content {
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 15px,
+      $weight: 400,
+      $leading: 22px,
+      $spacing: 0,
+      $color: #ffffff,
+      $align: center
+    );
+    display: type.$block;
+    margin-bottom: type.$space-12;
+    strong {
+      display: type.$block;
+      font-weight: type.$font-semibold;
+    }
+  }
+  .otp-inputs-block {
+    @include layout.flex-all(flex, flex-start, space-between);
+    gap: type.$space-4;
+    .auth-formcontrol {
+      height: type.$space-17_5;
+      text-align: type.$text-center;
+      padding: type.$space-2;
+      @include layout.font-size(30);
+    }
+  }
+
+  /* Auth Checkbox */
+  .auth-checkbox {
+    @include layout.flex-all(flex, center, space-between);
+    margin-bottom: type.$space-9;
+  }
+  .checkbox-wrapper {
+    display: type.$inline-flex;
+    align-items: type.$items-center;
+    cursor: type.$pointer;
+    @include layout.font-size(13);
+    color: var(--color-white);
+    @include layout.property("gap", 8px);
+    @include layout.property("-webkit-user-select", none);
+    @include layout.property("user-select", none);
+    input {
+      display: type.$none;
+    }
+  }
+
+  /* Custom box */
+  .checkmark {
+    width: type.$space-4_5;
+    height: type.$space-4_5;
+    border: type.$px type.$solid var(--color-white);
+    border-radius: type.$rounded-sm;
+    position: type.$relative;
+    transition: all 0.25s ease;
+    &::after {
+      content: type.$empty-content;
+      position: type.$absolute;
+      @include layout.width-height("width", 5);
+      @include layout.width-height("height", 9);
+      border: type.$px type.$solid var(--color-primary);
+      border-width: 0 2px 2px 0;
+      top: type.$space-0_5;
+      left: type.$space-1_5;
+      transform: rotate(45deg) scale(0);
+      @include layout.transition;
+    }
+  }
+
+  /* Checked state */
+  .checkbox-wrapper input:checked + .checkmark {
+    background-color: var(--color-white);
+    border-color: var(--color-white);
+    @include layout.property("transform", scale(1.2));
+  }
+
+  /* Animate tick */
+  .checkbox-wrapper input:checked + .checkmark::after {
+    transform: rotate(45deg) scale(1);
+  }
+  .auth-error-block {
+    position: type.$absolute;
+    bottom: (type.$space-1 * -1);
+    right: type.$no-px;
+    background-color: var(--color-error);
+    border-radius: type.$rounded;
+    padding-block: type.$space-0_5;
+    padding-inline: type.$space-1_5;
+    animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    p {
+      @include layout.typography(
+        $family: var(--font-primary),
+        $size: 13px,
+        $weight: 400,
+        $leading: 16px,
+        $color: #ffffff,
+        $align: right
+      );
+    }
+  }
+  .invalid-field {
+    .auth-formcontrol {
+      border-color: var(--color-error);
+    }
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

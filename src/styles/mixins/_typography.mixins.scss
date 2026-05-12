@@ -1,0 +1,276 @@
+$border-box: border-box;
+
+/* Base Font Size */
+$html-text-size: 62.5%;
+$text-xxs: 10px;
+$text-xs: 12px;
+$text-sm: 13px;
+$text-md: 14px;
+$text-base: 16px;
+$text-lg: 18px;
+$text-xl: 20px;
+$text-1xl: 22px;
+$text-2xl: 24px;
+$text-3xl: 27px;
+$text-4xl: 30px;
+$text-5xl: 33px;
+$text-6xl: 36px;
+$text-7xl: 40px;
+$text-8xl: 43px;
+$text-9xl: 46px;
+$text-10xl: 50px;
+
+/* Base Font Weight */
+$font-thin: 100;
+$font-extralight: 200;
+$font-light: 300;
+$font-normal: 400;
+$font-medium: 500;
+$font-semibold: 600;
+$font-bold: 700;
+$font-extrabold: 800;
+$font-black: 900;
+
+/* Base Line Height */
+$leading-none: 1;
+$leading-tight: 1.25;
+$leading-3: 12px;
+$leading-4: 16px;
+$leading-5: 20px;
+$leading-6: 24px;
+$leading-7: 28px;
+$leading-8: 32px;
+$leading-9: 36px;
+$leading-10: 40px;
+
+/* Base Spacing */
+$no-px: 0px;
+$px: 1px;
+$space-0_5: 2px;
+$space-1: 4px;
+$space-1_5: 6px;
+$space-2: 8px;
+$space-2_5: 10px;
+$space-3: 12px;
+$space-3_5: 14px;
+$space-4: 16px;
+$space-4_5: 18px;
+$space-5: 20px;
+$space-5_5: 22px;
+$space-6: 24px;
+$space-6_5: 26px;
+$space-7: 28px;
+$space-7_5: 30px;
+$space-8: 32px;
+$space-8_5: 34px;
+$space-9: 36px;
+$space-9_5: 38px;
+$space-10: 40px;
+$space-10_5: 42px;
+$space-11: 44px;
+$space-11_5: 46px;
+$space-12: 48px;
+$space-12_5: 50px;
+$space-13: 52px;
+$space-13_5: 54px;
+$space-14: 56px;
+$space-14_5: 58px;
+$space-15: 60px;
+$space-15_2: 62px;
+$space-16: 64px;
+$space-16_5: 66px;
+$space-17: 68px;
+$space-17_5: 70px;
+$space-18: 72px;
+$space-18_5: 74px;
+$space-19: 76px;
+$space-19_5: 78px;
+$space-20: 80px;
+$half: 50%;
+$full: 100%;
+$w-screen: 100vw;
+$h-screen: 100vh;
+
+/* Base List Style */
+$list-disc: disc;
+$list-decimal: decimal;
+
+/* Base Text Align */
+$text-left: left;
+$text-center: center;
+$text-right: right;
+$text-justify: justify;
+
+/* Base Text Decoration */
+$underline: underline;
+$line-through: line-through;
+$none: none;
+
+/* Base Text Transform */
+$uppercase: uppercase;
+$lowercase: lowercase;
+$capitalize: capitalize;
+
+/* Base Vertical Align */
+$baseline: baseline;
+$top: top;
+$middle: middle;
+$bottom: bottom;
+$text-top: text-top;
+$text-bottom: text-bottom;
+
+/* Base Display */
+$block: block;
+$inline-block: inline-block;
+$inline: inline;
+$flex: flex;
+$inline-flex: inline-flex;
+$table: table;
+$grid: grid;
+
+/* Base Flex Direction */
+$flex-row: row;
+$flex-col: column;
+
+/* Base Flex Wrap */
+$flex-wrap: wrap;
+
+/* Base Justify Content */
+$justify-start: flex-start;
+$justify-end: flex-end;
+$justify-center: center;
+$justify-between: space-between;
+$justify-around: space-around;
+$justify-evenly: space-evenly;
+
+/* Base Align Items */
+$items-stretch: stretch;
+$items-start: flex-start;
+$items-center: center;
+$items-end: flex-end;
+$items-baseline: baseline;
+
+/* Base Border Radius */
+$rounded-sm: 2px;
+$rounded: 4px;
+$rounded-md: 6px;
+$rounded-lg: 8px;
+$rounded-xl: 12px;
+$rounded-2xl: 16px;
+$rounded-3xl: 24px;
+$rounded-half: 50%;
+$rounded-full: 9999px;
+
+/* Base Border Width */
+$border-2: 2px;
+$border-3: 3px;
+$border-4: 4px;
+$border-5: 5px;
+$border-6: 6px;
+$border-7: 7px;
+$border-8: 8px;
+$border-9: 9px;
+$border-10: 10px;
+
+/* Base Border Style */
+$solid: solid;
+$dashed: dashed;
+$dotted: dotted;
+$double: double;
+
+/* Base Cursor Effect */
+$default: default;
+$pointer: pointer;
+$cursor-not-allowed: not-allowed;
+
+/* Base Float */
+$float-right: right;
+$float-left: left;
+
+/* Base Object Fit */
+$object-contain: contain;
+$object-cover: cover;
+$object-fill: fill;
+$object-scale-down: scale-down;
+
+/* Base Overflow */
+$auto: auto;
+$hidden: hidden;
+$visible: visible;
+$scroll: scroll;
+
+/* Base Position */
+$static: static;
+$fixed: fixed;
+$absolute: absolute;
+$relative: relative;
+$sticky: sticky;
+$empty-content: "";
+
+/* Base Z-Index */
+$z-10: 10;
+$z-20: 20;
+$z-30: 30;
+$z-40: 40;
+$z-50: 50;
+$z-full: 9999;
+
+// .auth-outer {
+//   padding: 0px 45px;
+//   background: $color-gray-350;
+//   height: 100vh;
+//   display: $flex;
+//   align-items: $items-center;
+//   justify-content: $justify-center;
+//   max-width: 1330px;
+//   margin: 0 auto;
+// }
+// .auth-inner {
+//   display: $flex;
+//   align-items: $items-center;
+//   justify-content: $justify-center;
+//   background: $color-white;
+//   border-radius: $rounded-2xl;
+//   overflow: $overflow-hidden;
+//   box-shadow: 0px 0px 50px rgb(0 0 0 / 15%);
+//   height: 630px;
+//   min-height: 630px;
+//   width: $full;
+// }
+// .auth-left-panel {
+//   width: 48%;
+//   height: $full;
+//   position: $relative;
+//   img {
+//     height: $full;
+//     width: $full;
+//     object-fit: cover;
+//   }
+// }
+// .leftpanel-inner {
+//   position: $absolute;
+//   top: 50%;
+//   transform: translateY(-50%);
+//   text-align: $text-center;
+//   left: $no-px;
+//   right: $no-px;
+//   padding: 0px 15px;
+//   max-width: 520px;
+//   width: 95%;
+//   margin: $no-px auto;
+//   h1 {
+//     text-transform: $uppercase;
+//     color: $color-white;
+//     font-size: $text-6xl;
+//     font-weight: $font-regular;
+//     line-height: $leading-none;
+//     letter-spacing: 0.5px;
+//     margin-bottom: 30px;
+//   }
+//   p {
+//     color: $color-white;
+//     font-size: 15px;
+//     font-weight: $font-light;
+//     line-height: 23px;
+//   }
+// }

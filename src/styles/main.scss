@@ -1,0 +1,771 @@
+@use "@/styles/mixins/layout.mixins.scss" as layout;
+@use "@/styles/mixins/typography.mixins.scss" as type;
+
+html,
+body {
+  margin: type.$no-px;
+  padding: type.$no-px;
+  font-family: var(--font-primary);
+  overflow-x: type.$hidden;
+  box-sizing: type.$border-box;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-primary);
+  color: var(--color-black-200);
+  @include layout.property("word-break", break-word);
+}
+p {
+  font-family: var(--font-primary);
+  @include layout.property("word-break", break-word);
+}
+ol,
+ul {
+  list-style-type: type.$none;
+  font-family: var(--font-primary);
+}
+a,
+a:hover {
+  text-decoration-line: type.$none;
+  font-family: var(--font-primary);
+}
+button {
+  outline: type.$none;
+}
+
+.main-wrapper {
+  width: calc(100% - 300px);
+  margin-left: type.$auto;
+  @include layout.property("background-color", #f8f7f4);
+  @include layout.transition;
+}
+
+.custom-wrapper {
+  height: calc(100vh - 65px);
+  overflow-y: type.$auto;
+  overflow-x: type.$hidden;
+  padding: type.$space-7_5 type.$space-7;
+  margin-top: type.$space-16;
+  // @include layout.scrollbar;
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--color-gray);
+    border-radius: type.$rounded-md;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: type.$rounded-md;
+  }
+}
+
+.sidebar-collapsed {
+  .sidebar {
+    width: type.$no-px;
+    padding: type.$no-px;
+    pointer-events: type.$none;
+    opacity: 0;
+  }
+  .main-wrapper,
+  .main-header {
+    width: type.$full;
+  }
+}
+
+/* Backdrop */
+.success-backdrop {
+  position: type.$fixed;
+  inset: type.$no-px;
+  background: rgba(0, 0, 0, 0.55);
+  @include layout.flex-all(flex, center, center);
+  z-index: type.$z-full;
+}
+
+/* Dialog */
+.success-dialog {
+  background: var(--color-white);
+  width: 360px;
+  padding: type.$space-8;
+  border-radius: type.$space-3_5;
+  text-align: type.$text-center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  transform-origin: type.$text-center;
+}
+
+/* Animation */
+.animate-success {
+  animation: successPop 0.4s ease-out forwards;
+}
+
+/* Icon */
+.success-icon {
+  color: #22c55e;
+  margin-bottom: type.$space-3;
+}
+
+/* Button */
+.success-btn {
+  margin-top: type.$space-6;
+  width: type.$full;
+  padding: type.$space-2_5;
+  border-radius: type.$space-2;
+  border: type.$none;
+  background: #2563eb;
+  color: var(--color-white);
+  @include layout.font-size(16px);
+  cursor: type.$pointer;
+}
+
+.success-btn:hover {
+  opacity: 0.9;
+}
+
+/* Keyframes */
+@keyframes successPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.loader-bar {
+  height: 3px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+.loader-bar::before,
+.loader-bar::after {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 30%;
+  background: #3b82f6;
+}
+
+.loader-bar::before {
+  animation: move1 1.5s infinite;
+}
+
+.loader-bar::after {
+  animation: move2 1.5s infinite;
+}
+
+@keyframes move1 {
+  0% {
+    left: -30%;
+  }
+  50% {
+    left: 50%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes move2 {
+  0% {
+    left: -60%;
+  }
+  50% {
+    left: 30%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Custom Table Styles */
+.custom-table {
+  width: type.$full;
+  border-collapse: collapse;
+  thead {
+    width: type.$full;
+    display: type.$table;
+    table-layout: type.$fixed;
+    text-align: type.$text-left;
+    background-color: var(--color-primary);
+    border-radius: type.$space-2_5 type.$space-2_5 type.$no-px type.$no-px;
+    tr {
+      height: type.$space-17_5;
+      th {
+        height: type.$space-17_5;
+        text-align: type.$text-left;
+        cursor: type.$default;
+        border: type.$none;
+        &:first-of-type {
+          .custom-datatable-header {
+            padding-left: type.$space-9;
+          }
+        }
+      }
+    }
+  }
+  tbody {
+    text-align: type.$text-left;
+    width: type.$full;
+    display: type.$table;
+    table-layout: type.$fixed;
+    background-color: var(--color-white);
+    border: type.$px type.$solid var(--color-gray);
+    border-radius: type.$no-px type.$no-px type.$space-2_5 type.$space-2_5;
+    tr {
+      height: type.$space-20;
+      cursor: type.$default;
+      overflow: type.$visible;
+      border-bottom: type.$px type.$solid var(--color-gray);
+      &:nth-of-type(even) {
+        background-color: #f7f7f7;
+      }
+      &:last-of-type {
+        border-bottom: type.$none;
+      }
+      td {
+        height: type.$space-20;
+        overflow: type.$visible;
+        border: type.$none;
+        &:first-of-type {
+          .custom-datatable-cont {
+            padding-left: type.$space-9;
+          }
+        }
+      }
+    }
+  }
+}
+.custom-datatable-header {
+  height: type.$full;
+  padding: type.$space-3 type.$space-2_5;
+  @include layout.flex-all(flex, center);
+  p {
+    color: var(--color-white);
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+}
+.custom-datatable-cont {
+  height: type.$full;
+  padding: type.$space-3 type.$space-2_5;
+  @include layout.flex-all(flex, center);
+  @include layout.property("word-break", break-word);
+  p {
+    color: var(--color-secondary);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    @include layout.truncate(2);
+    line-break: auto;
+  }
+  &.datatable-cont-center {
+    justify-content: type.$text-center;
+  }
+}
+
+.employee-table {
+  thead,
+  tbody {
+    tr {
+      th,
+      td {
+        width: 14%;
+        &:first-of-type {
+          width: 16%;
+        }
+        &:nth-of-type(2) {
+          width: 19%;
+        }
+        &:nth-of-type(3) {
+          width: 13%;
+        }
+        &:nth-of-type(4) {
+          width: 16%;
+        }
+        &:nth-last-of-type(2) {
+          width: 11%;
+        }
+        &:last-of-type {
+          width: 11%;
+        }
+      }
+    }
+  }
+}
+.department-table {
+  thead,
+  tbody {
+    tr {
+      th,
+      td {
+        width: 35%;
+        &:first-of-type {
+          width: 45%;
+        }
+        &:last-of-type {
+          width: 20%;
+        }
+      }
+    }
+  }
+}
+.leave-table {
+  thead,
+  tbody {
+    tr {
+      th,
+      td {
+        width: 16%;
+        &:first-of-type {
+          width: 22%;
+        }
+        &:nth-of-type(3) {
+          width: 12%;
+        }
+        &:nth-last-of-type(2) {
+          width: 14%;
+        }
+        &:nth-of-type(3) {
+          width: 23%;
+        }
+        &:nth-last-of-type(3) {
+          width: 20%;
+        }
+        &:last-of-type {
+          width: 12%;
+        }
+      }
+    }
+  }
+}
+.users-table {
+  thead,
+  tbody {
+    tr {
+      th,
+      td {
+        width: 42%;
+        &:last-of-type {
+          width: 16%;
+        }
+      }
+    }
+  }
+}
+
+.salary-table {
+  thead,
+  tbody {
+    tr {
+      th,
+      td {
+        width: 15%;
+        &:first-of-type {
+          width: 22%;
+        }
+        &:nth-of-type(2) {
+          width: 17%;
+        }
+        &:nth-of-type(3) {
+          width: 16%;
+        }
+        &:nth-of-type(4) {
+          width: 20%;
+        }
+        &:nth-of-type(5) {
+          width: 13%;
+        }
+        &:nth-of-type(6) {
+          width: 13%;
+        }
+        &:last-of-type {
+          width: 12%;
+        }
+      }
+    }
+  }
+}
+
+.custom-filter-area {
+  @include layout.flex-all(flex, flex-start);
+  gap: type.$space-2_5;
+  margin-bottom: type.$space-7;
+}
+.custom-search-area {
+  width: calc(100% - 650px);
+  .search-input {
+    width: type.$full;
+    height: type.$space-12_5;
+    border: type.$px type.$solid var(--color-black-100);
+    border-radius: type.$space-2;
+    padding: type.$space-1_5 type.$space-9 type.$space-1_5 type.$space-4;
+    background: url(../images/search.png) 96% center no-repeat;
+    background-size: type.$space-4 type.$space-4;
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 14px,
+      $weight: 400,
+      $leading: 22px,
+      $color: var(--color-secondary)
+    );
+    &::placeholder {
+      @include layout.typography(
+        $family: var(--font-primary),
+        $size: 14px,
+        $weight: 400,
+        $leading: 22px,
+        $color: var(--color-black-100)
+      );
+    }
+    &:focus {
+      outline: type.$none;
+    }
+  }
+}
+
+.filer-dropdown-sm {
+  width: 150px !important;
+}
+.filer-dropdown {
+  width: 210px;
+  select {
+    width: type.$full;
+    height: type.$space-12_5;
+    border: type.$px type.$solid var(--color-black-100);
+    border-radius: type.$space-2;
+    padding: type.$space-1_5 type.$space-4 type.$space-1_5 type.$space-3;
+    background: url(../images/select-dropdown.png) 93% center no-repeat;
+    background-size: 13px 7px;
+    appearance: type.$none;
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 14px,
+      $weight: 400,
+      $leading: 22px,
+      $color: var(--color-secondary)
+    );
+    &:focus {
+      outline: type.$none;
+    }
+  }
+}
+.search-button {
+  width: 140px;
+  height: type.$space-12_5;
+  border-radius: type.$space-2;
+  border: type.$none;
+  cursor: type.$pointer;
+  background-color: var(--color-secondary);
+  @include layout.typography(
+    $family: var(--font-primary),
+    $size: 15px,
+    $weight: 400,
+    $leading: 22px,
+    $color: var(--color-white)
+  );
+  @include layout.transition;
+  &:hover {
+    background-color: var(--color-secondary-dark);
+  }
+}
+
+.clear-button {
+  width: 110px;
+  height: type.$space-12_5;
+  border-radius: type.$space-2;
+  border: 1px solid var(--color-secondary);
+  cursor: type.$pointer;
+  background-color: var(--color-white);
+  @include layout.typography(
+    $family: var(--font-primary),
+    $size: 15px,
+    $weight: 400,
+    $leading: 22px,
+    $color: var(--color-secondary)
+  );
+  @include layout.transition;
+  &:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+  }
+}
+
+/* Breadcrumb Styles */
+.breadcrumb-header {
+  position: absolute;
+  top: -74px;
+  left: 0;
+  right: 0;
+  @include layout.flex-all(flex, center, space-between);
+  h1 {
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 22px,
+      $weight: 600,
+      $leading: 28px,
+      $color: var(--color-secondary)
+    );
+  }
+  .list-add-button {
+    padding: 6px 28px;
+    height: type.$space-12_5;
+    border-radius: type.$space-2;
+    border: type.$none;
+    cursor: type.$pointer;
+    background-color: var(--color-primary);
+    @include layout.flex-all(flex, center);
+    column-gap: type.$space-2;
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 15px,
+      $weight: 400,
+      $leading: 22px,
+      $color: var(--color-white)
+    );
+    @include layout.transition;
+    &:hover {
+      background-color: var(--color-primary-dark);
+    }
+  }
+}
+
+.form-group {
+  width: 100%;
+  position: relative;
+  padding-bottom: 24px;
+  margin-bottom: 12px;
+}
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  @include layout.typography(
+    $family: var(--font-primary),
+    $size: 14px,
+    $weight: 400,
+    $leading: 20px,
+    $color: var(--color-secondary)
+  );
+  sup {
+    top: 0px;
+    left: 4px;
+    @include layout.typography(
+      $size: 16px,
+      $weight: 400,
+      $leading: 1,
+      $color: var(--color-red-600)
+    );
+  }
+}
+.formcontrol {
+  width: type.$full;
+  height: type.$space-13_5;
+  border: type.$px type.$solid var(--color-black-100);
+  border-radius: type.$space-2;
+  padding: type.$space-1_5 type.$space-9 type.$space-1_5 type.$space-4;
+  @include layout.typography(
+    $family: var(--font-primary),
+    $size: 14px,
+    $weight: 400,
+    $leading: 20px,
+    $color: var(--color-secondary)
+  );
+  &::placeholder {
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 14px,
+      $weight: 400,
+      $leading: 20px,
+      $color: var(--color-black-100)
+    );
+  }
+  &:focus {
+    outline: type.$none;
+  }
+}
+.formcontrol-select {
+  width: type.$full;
+  height: type.$space-13_5;
+  border: type.$px type.$solid var(--color-black-100);
+  border-radius: type.$space-2;
+  padding: type.$space-1_5 type.$space-4 type.$space-1_5 type.$space-3;
+  background: url(../images/select-dropdown.png) 96% center no-repeat;
+  background-size: 14px 8px;
+  appearance: type.$none;
+  @include layout.typography(
+    $family: var(--font-primary),
+    $size: 14px,
+    $weight: 400,
+    $leading: 20px,
+    $color: var(--color-secondary)
+  );
+  &:focus {
+    outline: type.$none;
+  }
+}
+.formcontrol-textarea {
+  width: type.$full;
+  height: 140px;
+  border: type.$px type.$solid var(--color-black-100);
+  border-radius: type.$space-2;
+  padding: type.$space-3 type.$space-9 type.$space-1_5 type.$space-4;
+  resize: type.$none;
+  @include layout.typography(
+    $family: var(--font-primary),
+    $size: 14px,
+    $weight: 400,
+    $leading: 20px,
+    $color: var(--color-secondary)
+  );
+  &::placeholder {
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 14px,
+      $weight: 400,
+      $leading: 20px,
+      $color: var(--color-black-100)
+    );
+  }
+  &:focus {
+    outline: type.$none;
+  }
+}
+
+.custom-switch {
+  position: type.$relative;
+  display: type.$inline-block;
+  width: type.$space-15;
+  height: type.$space-8_5;
+  input {
+    opacity: 0;
+    size: type.$no-px;
+  }
+  .slider {
+    position: type.$absolute;
+    cursor: type.$pointer;
+    top: type.$no-px;
+    left: type.$no-px;
+    right: type.$no-px;
+    bottom: type.$no-px;
+    background-color: #ccc;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+    &:before {
+      position: type.$absolute;
+      content: type.$empty-content;
+      width: type.$space-6_5;
+      height: type.$space-6_5;
+      left: type.$space-1;
+      bottom: type.$space-1;
+      background-color: var(--color-white);
+      -webkit-transition: 0.4s;
+      transition: 0.4s;
+    }
+  }
+  input:checked + .slider {
+    background-color: var(--color-primary);
+  }
+  input:focus + .slider {
+    box-shadow: 0 0 1px #2563eb;
+  }
+  input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+  }
+  .slider.round {
+    border-radius: type.$space-8_5;
+    &::before {
+      border-radius: 50%;
+    }
+  }
+}
+
+/* Buttons Style */
+.form-button-block {
+  margin-top: 24px;
+  margin-bottom: 8px;
+  column-gap: 16px;
+  @include layout.flex-all(flex, center, center);
+}
+.btn-primary {
+  padding: 6px 28px;
+  width: 130px;
+  height: type.$space-13;
+  border-radius: type.$space-2;
+  border: type.$none;
+  cursor: type.$pointer;
+  background-color: var(--color-primary);
+  @include layout.flex-all(flex, center, center);
+  column-gap: type.$space-2;
+  @include layout.typography(
+    $family: var(--font-primary),
+    $size: 16px,
+    $weight: 400,
+    $leading: 22px,
+    $color: var(--color-white)
+  );
+  @include layout.transition;
+  &:hover {
+    background-color: var(--color-primary-dark);
+  }
+}
+.btn-secondary {
+  padding: 6px 28px;
+  width: 130px;
+  height: type.$space-13;
+  border-radius: type.$space-2;
+  border: type.$none;
+  cursor: type.$pointer;
+  background-color: var(--color-secondary);
+  @include layout.flex-all(flex, center, center);
+  column-gap: type.$space-2;
+  @include layout.typography(
+    $family: var(--font-primary),
+    $size: 16px,
+    $weight: 400,
+    $leading: 22px,
+    $color: var(--color-white)
+  );
+  @include layout.transition;
+  &:hover {
+    background-color: var(--color-secondary-dark);
+  }
+}
+
+.error-message {
+  position: type.$absolute;
+  bottom: (type.$space-1 * -1);
+  right: type.$no-px;
+  background-color: var(--color-error);
+  border-radius: type.$rounded;
+  padding-block: type.$space-0_5;
+  padding-inline: type.$space-1_5;
+  animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  p {
+    @include layout.typography(
+      $family: var(--font-primary),
+      $size: 13px,
+      $weight: 500,
+      $leading: 16px,
+      $color: #ffffff,
+      $align: right
+    );
+  }
+}
+.invalid-field {
+  .formcontrol,
+  .formcontrol-select,
+  .formcontrol-textarea {
+    border-color: var(--color-error);
+  }
+}

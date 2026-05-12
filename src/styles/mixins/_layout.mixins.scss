@@ -1,0 +1,279 @@
+@use "./typography.mixins" as *;
+
+// @include font-size(value, !important)
+@mixin font-size($font-size, $important: false) {
+  // font-size: $font-size + px if($important, !important, null);
+  // font-size: #{$font-size}px #{if($important, "!important", "")};
+  @if $important {
+    font-size: #{$font-size}px !important;
+  } @else {
+    font-size: #{$font-size}px;
+  }
+}
+
+// @include line-height(value, !important)
+@mixin line-height($line-height, $important: false) {
+  // line-height: $line-height + px if($important, !important, null);
+  // line-height: #{$line-height}px #{if($important, "!important", "")};
+  @if $important {
+    line-height: #{$line-height}px !important;
+  } @else {
+    line-height: #{$line-height}px;
+  }
+}
+
+// @include rounded(value, !important)
+@mixin rounded($radius, $important: false) {
+  // border-radius: $radius + px if($important, !important, null);
+  // border-radius: #{$border-radius}px #{if($important, "!important", "")};
+  @if $important {
+    border-radius: #{$border-radius}px !important;
+  } @else {
+    border-radius: #{$border-radius}px;
+  }
+}
+// @include rounded-all('direction', value, !important)
+@mixin rounded-all($direction, $radius, $important: false) {
+  @if $important {
+    border-#{$direction}-radius: #{$radius}px !important;
+  } @else {
+    border-#{$direction}-radius: #{$radius}px;
+  }
+}
+
+// @include border(value, style, !important)
+@mixin border($width, $style, $important: false) {
+  @if $important {
+    border: #{$width}px $style !important;
+  } @else {
+    border: #{$width}px $style;
+  }
+}
+// @include border-all('direction', value, style, !important)
+@mixin border-all($direction, $width, $style, $important: false) {
+  @if $important {
+    border-#{$direction}: #{$width}px $style !important;
+  } @else {
+    border-#{$direction}: #{$width}px $style;
+  }
+}
+
+// @include flex-all(flex, flex-start , space-between)
+@mixin flex-all($flex, $align-items, $justify-content: null) {
+  display: $flex;
+  align-items: $align-items;
+  justify-content: $justify-content;
+}
+
+// @include width-height("width / height", value, !important);
+@mixin width-height($property, $area, $important: false) {
+  @if $important {
+    #{$property}: #{$area}px !important;
+  } @else {
+    #{$property}: #{$area}px;
+  }
+}
+
+// @include spacing("margin-left / padding-left", value, !important);
+@mixin spacing($direction, $space, $important: false) {
+  @if $important {
+    #{$direction}: #{$space}px !important;
+  } @else {
+    #{$direction}: #{$space}px;
+  }
+}
+// @include spacing-all("padding / margin", topvalue, rightvalue, bottomvalue, leftvalue);
+@mixin spacing-all(
+  $property,
+  $topspace,
+  $rightspace,
+  $bottomspace,
+  $leftspace,
+  $important: false
+) {
+  @if $important {
+    #{$property}: #{$topspace}px
+      #{$rightspace}px
+      #{$bottomspace}px
+      #{$leftspace}px !important;
+  } @else {
+    #{$property}: #{$topspace}px
+      #{$rightspace}px
+      #{$bottomspace}px
+      #{$leftspace}px;
+  }
+}
+
+// @include position($top: value !important, $left: value !important);
+@mixin position(
+  $top: null,
+  $right: null,
+  $bottom: null,
+  $left: null,
+  $important: false
+) {
+  @if $top != null {
+    @if $important {
+      top: #{$top}px !important;
+    } @else {
+      top: #{$top}px;
+    }
+  }
+
+  @if $right != null {
+    @if $important {
+      right: #{$right}px !important;
+    } @else {
+      right: #{$right}px;
+    }
+  }
+
+  @if $bottom != null {
+    @if $important {
+      bottom: #{$bottom}px !important;
+    } @else {
+      bottom: #{$bottom}px;
+    }
+  }
+
+  @if $left != null {
+    @if $important {
+      left: #{$left}px !important;
+    } @else {
+      left: #{$left}px;
+    }
+  }
+}
+
+// @include transform(translate(-50%, -50%) !important);
+@mixin transform($direction, $value1: null, $value2: null, $important: false) {
+  $transform-value: null;
+
+  @if $value1 != null and $value2 != null {
+    $transform-value: #{$direction }(#{$value1}, #{$value2});
+  } @else if $value1 != null {
+    $transform-value: #{$direction }(#{$value1});
+  }
+
+  @if $transform-value != null {
+    @if $important {
+      transform: #{$transform-value} !important;
+    } @else {
+      transform: #{$transform-value};
+    }
+  }
+}
+
+// @include property("width", $value, !important);
+@mixin property($property, $value, $important: false) {
+  @if $important {
+    #{$property}: #{$value} !important;
+  } @else {
+    #{$property}: #{$value};
+  }
+}
+
+// @include layout.typography($family: var(--font-primary),$size: 14px,$weight: 400,$leading: 1,$spacing: 0,$color: #efefef,$align: center);
+@mixin typography(
+  $size: null,
+  $leading: null,
+  $family: null,
+  $color: null,
+  $weight: null,
+  $spacing: null,
+  $align: null
+) {
+  font-size: $size;
+  line-height: $leading;
+  font-family: $family;
+  color: $color;
+  font-weight: $weight;
+  letter-spacing: $spacing;
+  text-align: $align;
+}
+
+// @include background-image("example.png", no-repeat, $size: 100%)
+// Note: '!important' not gonna work here
+$imagePath: "/images";
+@mixin background-image(
+  $img,
+  $repeat: null,
+  $position: null,
+  $size: null,
+  $attachment: null
+) {
+  background-image: url("#{$imagePath}/#{$img}");
+  background-repeat: $repeat;
+  background-position: $position;
+  background-size: $size;
+  background-attachment: $attachment;
+}
+
+// @include truncate(value);
+@mixin truncate($line-clamp) {
+  display: -webkit-box;
+  -webkit-line-clamp: $line-clamp;
+  -webkit-box-orient: vertical;
+  line-break: anywhere;
+  overflow: hidden;
+}
+
+@mixin scrollbar {
+  &::-webkit-scrollbar {
+    width: 3px;
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--color-gray);
+    border-radius: $rounded-md;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: $rounded-md;
+  }
+}
+
+/* 
+ * * Custom Mixins
+ */
+
+// @include transition
+@mixin transition {
+  transition-property: var(--transition-property-base);
+  transition-duration: var(--transition-duration-base);
+  transition-timing-function: var(--transition-ease-base);
+}
+
+// @include autofill
+@mixin autofill {
+  box-shadow: 0 0 0 50px white inset;
+  -webkit-box-shadow: 0 0 0 50px white inset;
+  -webkit-text-fill-color: #666666;
+}
+@mixin search-autofill {
+  box-shadow: 0 0 0 50px white inset;
+  -webkit-box-shadow: 0 0 0 50px white inset;
+  -webkit-text-fill-color: #666666;
+}
+// @include search-placeholder
+@mixin search-placeholder {
+  @apply font-primary;
+  @apply text-sm;
+  @apply font-normal;
+  @apply text-[#A0A0A0];
+  @apply not-italic;
+  @apply opacity-100;
+}
+// @include auth-placeholder
+@mixin auth-placeholder {
+  @include typography(
+    $size: 14px,
+    $leading: 1,
+    $weight: 400,
+    $color: #808080,
+    $family: var(--font-primary)
+  );
+}
+// @include input-placeholder
+@mixin input-placeholder {
+  @apply font-primary text-md leading-[1.1] font-normal text-gray not-italic opacity-100;
+}
